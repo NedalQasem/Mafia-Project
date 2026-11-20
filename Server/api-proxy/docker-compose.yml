@@ -18,6 +18,8 @@ services:
       # the Let's Encrypt certificate of api.mena-gaming.com, already issued into MENA's certbot volume (read-only; the whole
       # volume is mounted so the live/ -> archive/ symlinks stay valid)
       - certbot_conf:/etc/letsencrypt:ro
+      # the Cloudflare Origin certificate of api.mena-gaming.com (valid to 2041, no renewal): origin.pem + origin.key, placed on the server by the owner
+      - /etc/ssl/mafia-api:/etc/ssl/mafia-api:ro
     ports:
       - '2053:443'
     networks: [site]
